@@ -60,18 +60,7 @@ function initTheme() {
 }
 
 /* ────────────────────────────────────────────────────
-   2. CUSTOM CURSOR  (faster — 28% lag instead of 14%)
-   ──────────────────────────────────────────────────── */
-function initCursor() {
-  // Custom cursor removed — using default browser cursor
-  const dot = document.getElementById('cursorDot');
-  const ring = document.getElementById('cursorRing');
-  if (dot) dot.style.display = 'none';
-  if (ring) ring.style.display = 'none';
-}
-
-/* ────────────────────────────────────────────────────
-   3. CANVAS — node network, brighter dots & connections
+   2. CANVAS — node network
    ──────────────────────────────────────────────────── */
 function initCanvas() {
   const canvas = document.getElementById('bgCanvas');
@@ -79,7 +68,7 @@ function initCanvas() {
   const ctx = canvas.getContext('2d');
 
   let isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-  let W, H, nodes = [];
+  let W, H, nodes = [], animId = null;
 
   const N = 60;             // node count
   const DIST = 170;         // max connection distance
@@ -138,8 +127,13 @@ function initCanvas() {
       ctx.fill();
     });
 
-    requestAnimationFrame(draw);
+    animId = requestAnimationFrame(draw);
   }
+
+  function startAnim() { if (!animId) animId = requestAnimationFrame(draw); }
+  function stopAnim() { if (animId) { cancelAnimationFrame(animId); animId = null; } }
+
+  document.addEventListener('visibilitychange', () => document.hidden ? stopAnim() : startAnim());
 
   window.addEventListener('resize', resize);
   resize(); draw();
@@ -217,7 +211,7 @@ function switchMobileProj(view) {
   // Lazy-load repos once
   if (view === 'repos' && !window._mobileReposLoaded) {
     window._mobileReposLoaded = true;
-    renderReposMobile();
+    renderRepos('reposGridMobile');
   }
 }
 window.switchMobileProj = switchMobileProj;
@@ -545,9 +539,10 @@ async function renderProjects() {
     const path = `assets/images/${p.cover}`;
     const hasImg = p.cover ? await imageExists(path) : false;
 
+    const iconHtml = `<div class="proj-thumb-icon"${hasImg ? ' style="display:none"' : ''}><i class="${p.icon}"></i></div>`;
     const thumbHtml = hasImg
-      ? `<img src="${path}" alt="${p.name}" loading="lazy">`
-      : `<div class="proj-thumb-icon"><i class="${p.icon}"></i></div>`;
+      ? `<img src="${path}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.proj-thumb-icon').style.display='flex'">${iconHtml}`
+      : iconHtml;
 
     const ghBtn = p.github
       ? `<a href="${p.github}" target="_blank" rel="noopener" class="proj-btn github" onclick="event.stopPropagation()">
@@ -561,9 +556,11 @@ async function renderProjects() {
          </a>`
       : '';
 
+    const clickAttrs = p.github
+      ? `onclick="window.open('${p.github}','_blank','noopener')" tabindex="0" role="link" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('${p.github}','_blank','noopener')}"`
+      : '';
     return `
-      <article class="proj-card" data-category="${slugify(p.category)}"
-        ${p.github ? `onclick="window.open('${p.github}','_blank','noopener')"` : ''} >
+      <article class="proj-card" data-category="${slugify(p.category)}" ${clickAttrs}>
         <div class="proj-thumb">
           ${thumbHtml}
           <span class="proj-cat-badge">${p.category}</span>
@@ -606,15 +603,15 @@ async function fetchRepos() {
   return data;
 }
 
-async function renderRepos() {
-  const grid = document.getElementById('reposGrid');
+async function renderRepos(gridId = 'reposGrid') {
+  const grid = document.getElementById(gridId);
   if (!grid) return;
 
-  grid.innerHTML = `
-    <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-2);">
-      <i class="fas fa-circle-notch fa-spin" style="font-size:1.5rem;color:var(--accent);"></i>
-      <p style="margin-top:1rem;font-size:.88rem;">Loading repositories…</p>
-    </div>`;
+  const isMobile = gridId === 'reposGridMobile';
+  grid.innerHTML = `<div style="text-align:center;padding:${isMobile ? '2' : '3'}rem;color:var(--text-2);">
+    <i class="fas fa-circle-notch fa-spin" style="font-size:1.5rem;color:var(--accent);"></i>
+    <p style="margin-top:1rem;font-size:.88rem;">Loading repositories…</p>
+  </div>`;
 
   try {
     const repos = await fetchRepos();
@@ -634,12 +631,11 @@ async function renderRepos() {
       </article>`).join('');
   } catch (_) {
     const u = CONFIG_GITHUB_USER || 'raj-neelam';
-    grid.innerHTML = `
-      <div style="text-align:center;padding:3rem;color:var(--text-2);">
-        <i class="fas fa-triangle-exclamation" style="font-size:1.5rem;color:#ff6b6b;"></i>
-        <p style="margin-top:1rem;">Could not load repos.
-          <a href="https://github.com/${u}" target="_blank" style="color:var(--accent);">View on GitHub →</a></p>
-      </div>`;
+    grid.innerHTML = `<div style="text-align:center;padding:${isMobile ? '2' : '3'}rem;color:var(--text-2);">
+      <i class="fas fa-triangle-exclamation" style="font-size:1.5rem;color:#ff6b6b;"></i>
+      <p style="margin-top:1rem;">Could not load repos.
+        <a href="https://github.com/${u}" target="_blank" style="color:var(--accent);">View on GitHub →</a></p>
+    </div>`;
   }
 }
 
@@ -653,7 +649,7 @@ function buildContact() {
     const rows = [
       { icon: 'fas fa-envelope', val: CONFIG_PERSONAL.email, href: `mailto:${CONFIG_PERSONAL.email}`, lbl: 'Email' },
       { icon: 'fas fa-globe', val: CONFIG_PERSONAL.website, href: CONFIG_PERSONAL.website, lbl: 'Website' },
-      { icon: 'fab fa-linkedin-in', val: 'raj-neelam', href: 'https://www.linkedin.com/in/raj-neelam-80666920b/', lbl: 'LinkedIn' },
+      { icon: 'fab fa-linkedin-in', val: 'Raj Neelam Gaurav', href: CONFIG_SOCIALS.find(s => s.label === 'LinkedIn')?.url || 'https://www.linkedin.com/in/raj-neelam-80666920b/', lbl: 'LinkedIn' },
       { icon: 'fab fa-x-twitter', val: '@RajNGaurav', href: 'https://twitter.com/RajNGaurav', lbl: 'Twitter' },
     ];
     card.innerHTML = rows.map(r =>
@@ -698,46 +694,8 @@ function buildContact() {
       setTimeout(() => {
         btn.innerHTML = orig; btn.disabled = false; btn.style.opacity = '';
         form.reset();
-      }, 2500);
+      }, 3000);
     });
-  }
-}
-
-/* ────────────────────────────────────────────────────
-   18b. MOBILE REPO RENDER (for Projects ➔ Repos toggle)
-   ──────────────────────────────────────────────────── */
-async function renderReposMobile() {
-  const grid = document.getElementById('reposGridMobile');
-  if (!grid) return;
-
-  grid.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--text-2);">
-    <i class="fas fa-circle-notch fa-spin" style="font-size:1.5rem;color:var(--accent);"></i>
-    <p style="margin-top:1rem;font-size:.88rem;">Loading repositories…</p>
-  </div>`;
-
-  try {
-    const repos = await fetchRepos();
-    repos.sort((a, b) => (b.stargazers_count - a.stargazers_count) || a.name.localeCompare(b.name));
-    grid.innerHTML = repos.map(r => `
-      <article class="repo-card">
-        <div class="repo-icon"><i class="${LANG_ICONS[r.language] || 'fab fa-github'}"></i></div>
-        <div class="repo-body">
-          <div class="repo-lang">${r.language || 'Repo'}</div>
-          <a href="${r.html_url}" target="_blank" rel="noopener" class="repo-name">${r.name}</a>
-          ${r.description ? `<p class="repo-desc">${r.description}</p>` : ''}
-          <div class="repo-stats">
-            <span><i class="fas fa-star"></i> ${r.stargazers_count}</span>
-            <span><i class="fas fa-code-fork"></i> ${r.forks_count}</span>
-          </div>
-        </div>
-      </article>`).join('');
-  } catch (_) {
-    const u = CONFIG_GITHUB_USER || 'raj-neelam';
-    grid.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--text-2);">
-      <i class="fas fa-triangle-exclamation" style="font-size:1.5rem;color:#ff6b6b;"></i>
-      <p style="margin-top:1rem;">Could not load repos.
-        <a href="https://github.com/${u}" target="_blank" style="color:var(--accent);">View on GitHub →</a></p>
-    </div>`;
   }
 }
 
@@ -779,7 +737,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Interactions
   initCanvas();
-  initCursor();
   initParallax();
   initTyped();
   initReveal();

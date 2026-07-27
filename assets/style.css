@@ -55,6 +55,7 @@ textarea {
   /* accent: bright green */
   --accent: #00e87a;
   --accent-2: #00b85e;
+  --accent-rgb: 0, 232, 122;
   --accent-glow: rgba(0, 232, 122, 0.28);
   /* text */
   --text-1: #e8edf4;
@@ -91,6 +92,7 @@ textarea {
   /* accent: rich indigo/violet instead of green — looks great on light */
   --accent: #6366f1;
   --accent-2: #4f46e5;
+  --accent-rgb: 99, 102, 241;
   --accent-glow: rgba(99, 102, 241, 0.25);
   --text-1: #111827;
   --text-2: #4b5563;
@@ -119,12 +121,6 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   transition: background .4s ease, color .4s ease;
-}
-
-/* Custom cursor removed — using default browser cursor */
-.cursor-dot,
-.cursor-ring {
-  display: none !important;
 }
 
 /* ════════════════════════════════════════════════
@@ -267,7 +263,7 @@ body {
 }
 
 [data-theme="light"] .topnav-pill.active {
-  background: rgba(99, 102, 241, .12);
+  background: rgba(var(--accent-rgb), .12);
 }
 
 .topnav-controls {
@@ -491,8 +487,8 @@ body {
 }
 
 [data-theme="light"] .status-pill {
-  background: rgba(99, 102, 241, .1);
-  border-color: rgba(99, 102, 241, .25);
+  background: rgba(var(--accent-rgb), .1);
+  border-color: rgba(var(--accent-rgb), .25);
 }
 
 .status-dot {
@@ -566,7 +562,7 @@ body {
 }
 
 [data-theme="light"] .contact-icon {
-  background: rgba(99, 102, 241, .1);
+  background: rgba(var(--accent-rgb), .1);
 }
 
 .contact-value {
@@ -1022,7 +1018,7 @@ body {
 }
 
 [data-theme="light"] .card-header-icon {
-  background: rgba(99, 102, 241, .1);
+  background: rgba(var(--accent-rgb), .1);
 }
 
 .glass-card h3 {
@@ -1133,7 +1129,7 @@ body {
 }
 
 [data-theme="light"] .service-icon-wrap {
-  background: rgba(99, 102, 241, .1);
+  background: rgba(var(--accent-rgb), .1);
 }
 
 .service-card h4 {
@@ -1320,8 +1316,8 @@ body {
 }
 
 [data-theme="light"] .chip {
-  background: rgba(99, 102, 241, .08);
-  border-color: rgba(99, 102, 241, .2);
+  background: rgba(var(--accent-rgb), .08);
+  border-color: rgba(var(--accent-rgb), .2);
 }
 
 .chip:hover {
@@ -1330,7 +1326,7 @@ body {
 }
 
 [data-theme="light"] .chip:hover {
-  background: rgba(99, 102, 241, .18);
+  background: rgba(var(--accent-rgb), .18);
 }
 
 /* ════════════════════════════════════════════════
@@ -1450,7 +1446,7 @@ body {
 [data-theme="light"] .proj-cat-badge {
   color: var(--accent);
   background: rgba(255, 255, 255, .8);
-  border-color: rgba(99, 102, 241, .3);
+  border-color: rgba(var(--accent-rgb), .3);
 }
 
 /* Content below image */
@@ -1582,7 +1578,7 @@ body {
 }
 
 [data-theme="light"] .repo-icon {
-  background: rgba(99, 102, 241, .08);
+  background: rgba(var(--accent-rgb), .08);
 }
 
 .repo-body {
@@ -1690,7 +1686,7 @@ body {
 }
 
 [data-theme="light"] .ci-icon {
-  background: rgba(99, 102, 241, .1);
+  background: rgba(var(--accent-rgb), .1);
 }
 
 .ci-label {
@@ -1764,8 +1760,8 @@ body {
 
 [data-theme="light"] .form-group input:focus,
 [data-theme="light"] .form-group textarea:focus {
-  background: rgba(99, 102, 241, .03);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, .12);
+  background: rgba(var(--accent-rgb), .03);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12);
 }
 
 .form-group textarea {
