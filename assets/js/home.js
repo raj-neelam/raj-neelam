@@ -137,7 +137,7 @@ window.decodeDigit = decode;
   }
   function fill(budget) {
     const end = performance.now() + budget, cw = w / cols, ch = h / rows, s = Math.min(cw, ch) * .86;
-    sctx.globalAlpha = .62;                                 // soft, so the magnifier stands out
+    sctx.globalAlpha = .84;                                 // soft, so the magnifier stands out
     while (queue.length && performance.now() < end) {
       const [c, r] = queue.pop();
       paint(...zAt((c + .5) / cols, (r + .5) / rows));
@@ -159,7 +159,7 @@ window.decodeDigit = decode;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const [a, b] = zAt(pos.x, pos.y); paint(a, b);
     ctx.fillStyle = css('--page'); ctx.fillRect(lx, ly, size, size);
-    ctx.globalAlpha = .82; ctx.drawImage(big, lx + 8, ly + 8, size - 16, size - 16); ctx.globalAlpha = 1;
+    ctx.globalAlpha = .95; ctx.drawImage(big, lx + 8, ly + 8, size - 16, size - 16); ctx.globalAlpha = 1;
     ctx.strokeStyle = css('--blue'); ctx.lineWidth = 3; ctx.strokeRect(lx + 1.5, ly + 1.5, size - 3, size - 3);
     small.clearRect(0, 0, 28, 28); small.drawImage(tile, 0, 0);
     zx.textContent = a.toFixed(2); zy.textContent = b.toFixed(2);
@@ -238,17 +238,17 @@ window.decodeDigit = decode;
   denoise.addEventListener('input', () => { i = +denoise.value; showFrame(i); player.hold(5000); });
 })();
 
-/* ---------- CharGPT samples, copied from the repository's README ---------- */
+/* ---------- CharGPT: what saved copies of the model wrote during training, from assets/js/model.js in its repository ---------- */
 (() => {
   const SAMPLES = [
-    { e: 0, loss: 'Untrained', s: 'Bl“?J’ovQmM“plMNkjBvpDG:HF.oq)jBtRqw‘yoknVow”GufZxZQXI?”MeeJ(Z:N SNO?SIw;fJEb)rGpp:uUr);iKQOUCXTA“Te,;TNXc xzuAgXKso“Ddi' },
-    { e: 1, loss: 'Test loss 1.57', s: 'who could Ron and Ron anyther know been Bertmient? He gave perbeches could plating ower heard mouching her time and laying “Death one this.”' },
-    { e: 2, loss: 'Test loss 1.34', s: 'exterion. Fudge a copartive that he knew they climbing to before him in his voice. Harry felt silence the air of the Horcrid of Magic lesson' },
-    { e: 5, loss: 'Test loss 1.21', s: '“You know astonight,” said Dudley, and Harry, nobody hoisted behind them. “No,” said Dumbledore voice, “I go it into the jlam, Neville,' },
-    { e: 10, loss: 'Test loss 1.14', s: '“Right doesn’t meet him,” he said gruegally. There was a loud night best was a surrounding troll.' },
+    { e: 0, loss: "Untrained", s: "ZVVX!(neyVq)r?nVbc\"LO.O!pfOhuqnKR3pKc\"VCQ.;Q.UG(oi;GAQcV.aoPTPOnOefm-aLq1,ff!'X\"V&qpa~,t;,hY5mwaNObow!)reYpRDLlLf2fmmk2bNwXKbgt,8lk3ri.&qPl2vZrSUDZaKOsPNpUQSkEC!c\"dhtZL;?" },
+    { e: 100, loss: "Test loss 2.43", s: "an off iyongron bul hour f hathagepaclure. t he an isongerofry hamam an wime h he whan, thif mpang owh re pandllyofomat le whethelld ing hat nd dinan s gpondkuthe dtt" },
+    { e: 400, loss: "Test loss 1.99", s: "se havery hiren but hour fom to gopace the to soor ist the fror he moan with have whan the furwal bow treaped lof ight the whe achad in shaven thingers gron knet wothing" },
+    { e: 2000, loss: "Test loss 1.36", s: "said he, \"thronged the man against acture. What was to see you have can the outher of the had way to street in the man which were serious liver time that once the duties" },
+    { e: 6064, loss: "Test loss 1.21", s: "said he, \"but not me over the extraordinary of the Grace.\" \"This is a boot-house. I am to have a trouble to the floor of the gentleman.\" \"Yes, then, is it not a cast" },
   ];
   const epoch = $('#epoch'), el = $('#sample'); let i = 4, n = 1e4;
-  const label = () => { const { e, loss } = SAMPLES[i]; $('#epochlabel').textContent = 'Epoch ' + e; $('#losslabel').textContent = loss; epoch.value = i; epoch.setAttribute('aria-valuetext', `Epoch ${e}, ${loss}`); };
+  const label = () => { const { e, loss } = SAMPLES[i]; $('#epochlabel').textContent = 'Step ' + e.toLocaleString('en'); $('#losslabel').textContent = loss; epoch.value = i; epoch.setAttribute('aria-valuetext', `Step ${e}, ${loss}`); };
   const player = Site.player(el, () => {
     const { s } = SAMPLES[i];
     if (n >= s.length) { i = (i + 1) % SAMPLES.length; n = 0; label(); el.textContent = ''; el.classList.add('typing'); return 250; }
@@ -324,8 +324,8 @@ window.decodeDigit = decode;
   }
   const player = Site.player($('#stage'), () => {
     const end = readFor() + 5;
-    if (beat >= end) { build((g + 1) % GENS.length); beat = -1; light(); return 400; }
-    beat++; light(); return beat >= end ? 2100 : beat < readFor() ? 480 : 620;
+    if (beat >= end) { build((g + 1) % GENS.length); beat = -1; light(); return 200; }
+    beat++; light(); return beat >= end ? 450 : beat === end - 1 ? 350 : beat < readFor() ? 330 : 430;
   });
   build(5); beat = 99; light();
   if (Site.moving) { build(0); beat = -1; light(); }
@@ -365,6 +365,53 @@ window.decodeDigit = decode;
   Site.player(cv, () => { clock += .04; if (clock > next) { next = clock + .5; const s = seats[Math.random() * seats.length | 0]; if (!s.hand) s.hand = clock; } draw(); return 40; });
   Site.onTheme.push(draw); Site.onMotion.push(() => { clock = Math.max(clock, 9); draw(); }); new ResizeObserver(draw).observe(cv);
   out.textContent = ALL;
+})();
+
+/* ---------- Learning: one small drawing per guide ---------- */
+(() => {
+  const CAT = (() => {      // points on a cat's face
+    const p = [], arc = (x, y, a, b, f, t, n) => { for (let i = 0; i < n; i++) { const q = f + (t - f) * i / (n - 1); p.push([x + a * Math.cos(q), y + b * Math.sin(q)]); } }, line = (a, b, n) => { for (let i = 0; i < n; i++) p.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); };
+    arc(0, .12, .78, .66, -.95, Math.PI + .95, 120); arc(0, .12, .78, .66, -Math.PI / 2 - .42, -Math.PI / 2 + .42, 22);
+    for (const s of [-1, 1]) { line([s * .45, -.42], [s * .66, -.98], 24); line([s * .66, -.98], [s * .3, -.52], 24); arc(s * .3, .02, .1, .13, 0, 6.28, 22); arc(s * .13, .42, .13, .1, s > 0 ? 0 : 0, Math.PI, 14); for (const y of [.26, .36, .46]) line([s * .34, .33 + (y - .36) * .5], [s * 1.02, y], 15); }
+    line([-.07, .27], [.07, .27], 7); line([-.07, .27], [0, .35], 6); line([.07, .27], [0, .35], 6); return p; })();
+  const rnd = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random()), clamp = v => Math.max(0, Math.min(1, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const start = CAT.map(() => [rnd() * 1.1, rnd() * .62]), grain = Float32Array.from({ length: 784 }, rnd), tile = document.createElement('canvas'); tile.width = tile.height = 28; const tx = tile.getContext('2d'), px = tx.createImageData(28, 28);
+  const DIGITS = [[-1.9, 1.1], [1.1, -1.7], [.1, -.5], [-.6, -1.9], [-1.9, -.7]];
+  const ART = {
+    // one neuron grows into a network, then into attention, where every word looks at every other
+    evolution(g, w, h, t, c) {
+      const L = [[1], [2, 1], [3, 4, 2], [5, 5]], cx = [.1, .28, .53, .84], bw = [0, .07, .16, .13], T = t / 7.5, y0 = h * .47, R = h * .034;
+      g.strokeStyle = c.line; g.lineWidth = 2; g.beginPath(); g.moveTo(w * .06, h * .9); g.lineTo(w * .94, h * .9); g.stroke();
+      g.strokeStyle = c.blue; g.lineWidth = 3; g.beginPath(); g.moveTo(w * .06, h * .9); g.lineTo(w * (.06 + .88 * clamp(T * 1.25)), h * .9); g.stroke();
+      L.forEach((layers, k) => { const a = ease((T * 1.25 - cx[k] + .06) * 7); if (!a) return; g.globalAlpha = a; g.fillStyle = c.blue; g.beginPath(); g.arc(w * cx[k], h * .9, 5, 0, 7); g.fill();
+        const n = layers.map((m, i) => Array.from({ length: m }, (_, j) => [w * (cx[k] + (layers.length > 1 ? (i / (layers.length - 1) - .5) * bw[k] : 0)), y0 + (j - (m - 1) / 2) * h * .15 * a]));
+        for (let i = 0; i + 1 < n.length; i++) n[i].forEach((p, u) => n[i + 1].forEach((q, v) => { const on = k === 3 && u === (t * 1.6 | 0) % 5; g.strokeStyle = on ? c.orange : c.blue; g.lineWidth = on ? 2.2 : 1.2; g.globalAlpha = a * (on ? 1 : .4); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); }));
+        g.globalAlpha = a; g.fillStyle = c.ink; n.flat().forEach(p => { g.beginPath(); g.arc(p[0], p[1], R, 0, 7); g.fill(); }); }); g.globalAlpha = 1; },
+    // blocks land one by one, then a word travels up through them
+    llm(g, w, h, t, c) {
+      const N = 5, bw = Math.min(w * .42, h * 1.05), bh = h * .092, gap = h * .036, x = w / 2 - bw / 2, y = i => h * .82 - (i + 1) * (bh + gap);
+      for (let i = 0; i < N; i++) { const a = ease((t - .3 - i * .45) / .5); if (!a) continue; g.globalAlpha = a; const yy = y(i) - (1 - a) * h * .3, glow = clamp(1 - Math.abs((t - 3.1) / .42 - i) * 1.1); g.fillStyle = c.page; g.strokeStyle = glow > 0 ? c.orange : c.blue; g.lineWidth = 2 + glow; g.beginPath(); g.roundRect(x, yy, bw, bh, 7); g.fill(); g.stroke();
+        for (let k = 0; k < 9; k++) { g.fillStyle = glow > .2 ? c.orange : c.blue; g.globalAlpha = a * (.25 + .75 * Math.abs(Math.sin(k * 2.3 + i * 1.7))); const s = bh * .42; g.fillRect(x + bw * (k + .5) / 9 - s / 2, yy + bh / 2 - s / 2, s, s); } }
+      g.globalAlpha = 1; g.font = `600 ${Math.round(h * .085)}px Archivo`; g.textAlign = 'center'; g.fillStyle = c.ink; g.fillText('The cat sat on the', w / 2, h * .93);
+      const o = ease((t - 5.4) / .4); if (o) { g.globalAlpha = o; g.fillStyle = c.orange; g.fillText('mat', w / 2, h * .125 + (1 - o) * 8); g.globalAlpha = 1; } },
+    // static clears into a digit drawn by the autoencoder on this page
+    images(g, w, h, t, c) {
+      const k = Math.floor(t / 3.75), u = t / 3.75 - k, m = u < .62 ? ease(u / .55) : 1 - ease((u - .88) / .12), o = decode && decode(...DIGITS[(k + (ART.n || 0)) % DIGITS.length]), ink = c.rgb, S = h * .8, x = w / 2 - S / 2;
+      for (let i = 0; i < 784; i++) { const v = clamp((o ? (o[i] + 1) / 2 : 0) * m * 1.15 + (.42 + grain[(i * 7 + (m < 1 ? (t * 14 | 0) * 131 : 0)) % 784] * .3) * (1 - m)); px.data[i * 4] = ink[0]; px.data[i * 4 + 1] = ink[1]; px.data[i * 4 + 2] = ink[2]; px.data[i * 4 + 3] = v * 255; }
+      tx.putImageData(px, 0, 0); g.fillStyle = c.page; g.strokeStyle = c.line; g.lineWidth = 2; g.beginPath(); g.roundRect(x - 8, h * .1 - 8, S + 16, S + 16, 12); g.fill(); g.stroke(); g.imageSmoothingEnabled = false; g.drawImage(tile, x, h * .1, S, S); },
+    // scattered points find their places
+    diffusion(g, w, h, t, c) {
+      const a = t < 4.2 ? clamp((t - .5) / 3) : 1 - clamp((t - 6.7) / .8), r = h * .43, move = 1 - (1 - a) ** 2;
+      CAT.forEach((p, i) => { const s = start[i], j = (1 - move) * .05, x = s[0] * (1 - move) + p[0] * move + Math.sin(t * 5 + i) * j, y = s[1] * (1 - move) + p[1] * move + Math.cos(t * 4 + i * 2) * j; g.fillStyle = i % 5 ? c.blue : c.orange; g.globalAlpha = .45 + .55 * move; g.beginPath(); g.arc(w / 2 + x * r * 1.05, h * .53 + y * r, h * .0125 + 1, 0, 7); g.fill(); }); g.globalAlpha = 1; },
+  };
+  const REST = { evolution: 7.4, llm: 7, images: 2.8, diffusion: 5 };
+  document.querySelectorAll('[data-art]').forEach(cv => {
+    const g = cv.getContext('2d'), kind = cv.dataset.art; let t = Site.moving ? 0 : REST[kind];
+    const draw = () => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!w) return; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+      g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); const n = parseInt(css('--ink').slice(1), 16); ART[kind](g, w, h, t, { ink: css('--ink'), page: css('--page'), line: css('--line'), blue: css('--blue'), orange: css('--orange'), rgb: [n >> 16, n >> 8 & 255, n & 255] }); };
+    Site.player(cv, () => { t += .04; if (t > 7.5) { t = 0; if (kind === 'images') ART.n = (ART.n || 0) + 2; } draw(); return 40; });
+    Site.onTheme.push(draw); Site.onMotion.push(() => { if (!Site.moving) t = REST[kind]; draw(); }); new ResizeObserver(draw).observe(cv); document.fonts.ready.then(draw);
+  });
 })();
 
 /* ---------- Contact: a globe with a pin on Chandigarh ---------- */

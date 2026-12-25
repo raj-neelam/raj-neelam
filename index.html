@@ -20,11 +20,14 @@
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/icon.png" type="image/png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/site.css?v=63f156d4">
+<script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search),t=q.get('theme'),from=t==='light'||t==='dark';d.classList.add('js');
+try{if(from){q.delete('theme');history.replaceState(null,'',location.pathname+(q.size?'?'+q:'')+location.hash);localStorage.setItem('theme',t)}else t=localStorage.getItem('theme')}catch(e){}
+if(t)d.dataset.theme=t;if(from)d.classList.add('arriving')})()</script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[data-learn]"},"eagerness":"moderate"}]}</script>
 <meta name="google-site-verification" content="googlec9a2d2cc612e792c">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Raj Neelam Gaurav","alternateName":"Raj Gaurav","url":"https://rajgaurav.site/","image":"https://rajgaurav.site/assets/img/raj.webp","jobTitle":"Technical Associate","worksFor":{"@type":"Organization","name":"Caelius Consulting"},"affiliation":{"@type":"CollegeOrUniversity","name":"Quantum University, Roorkee"},"knowsAbout":["Deep learning","Transformers","Diffusion models","Autoencoders","PyTorch"],"sameAs":["https://github.com/raj-neelam","https://www.linkedin.com/in/raj-neelam-80666920b/","https://twitter.com/RajNGaurav","https://www.instagram.com/rajneelamgaurav/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Raj Neelam Gaurav","alternateName":"Raj Gaurav","url":"https://rajgaurav.site/","image":"https://rajgaurav.site/assets/img/raj.webp","jobTitle":"Technical Associate","worksFor":{"@type":"Organization","name":"Caelius Consulting"},"affiliation":{"@type":"CollegeOrUniversity","name":"Quantum University, Roorkee"},"knowsAbout":["Deep learning","Transformers","Diffusion models","Autoencoders","PyTorch"],"sameAs":["https://github.com/raj-neelam","https://www.linkedin.com/in/raj-neelam-gaurav/","https://twitter.com/RajNGaurav","https://www.instagram.com/rajneelamgaurav/"]}
 </script>
 </head>
 <body>
@@ -38,6 +41,7 @@
     <a href="projects.html">Projects</a>
     <a href="index.html#about">About</a>
     <a href="index.html#resume">Resume</a>
+    <a href="index.html#learning">Learning</a>
     <a href="index.html#contact">Contact</a>
   </nav>
   <div class="tools-nav">
@@ -59,7 +63,7 @@
   </div>
 </section>
 
-<section class="latent" aria-labelledby="latent-title">
+<section class="latent" id="digits" aria-labelledby="latent-title">
   <div class="field">
     <canvas id="latent" tabindex="0" role="img" aria-label="A grid of handwritten digits drawn live by a small neural network. Neighbouring digits blend into one another. Use the arrow keys to move the magnifier."></canvas>
     <noscript><img src="assets/img/latent-light.png" alt="A grid of handwritten digits that blend into one another"></noscript>
@@ -85,8 +89,8 @@
       <h2 id="gpt-title">I built GPT-2 from scratch.</h2>
       <div>
         <p>The model family that led to ChatGPT, written by me in PyTorch. OpenAI’s original weights run inside my code.</p>
-        <p class="links"><a class="btn" href="https://github.com/raj-neelam/Custom-GPT2"><svg><use href="#i-github"/></svg>Code</a><a class="btn" href="https://raj-neelam.github.io/Custom-GPT2/"><svg><use href="#i-play"/></svg>Hosted editor</a></p>
-        <p class="fine">The hosted editor answers with Llama 3.2 1B. My GPT-2 runs behind it with the repository’s Docker setup.</p>
+        <p class="links"><a class="btn" href="https://github.com/raj-neelam/Custom-GPT2"><svg><use href="#i-github"/></svg>Code</a><a class="btn" href="https://raj-neelam.github.io/Custom-GPT2/"><svg><use href="#i-play"/></svg>Try it in your browser</a></p>
+        <p class="fine">The page runs this same model on your own device, with no server behind it. The first visit downloads about 140 MB.</p>
       </div>
     </div>
 
@@ -113,7 +117,7 @@
   <div class="text">
     <h2>From noise to faces</h2>
     <p>Neither of these people exists. My model starts with random static and cleans it up a little at a time, 1,000 times over, until a face is left.</p>
-    <p>It is a diffusion model, the idea behind most AI image generators. You can run it in your browser.</p>
+    <p>It is a diffusion model, the idea behind most AI image generators. The page in my repository now needs only 25 steps, and runs in your browser.</p>
     <p class="links"><a class="btn" href="https://raj-neelam.github.io/Image-Generation-Using-Diffution-model/"><svg><use href="#i-play"/></svg>Generate one</a><a class="btn" href="https://github.com/raj-neelam/Image-Generation-Using-Diffution-model"><svg><use href="#i-github"/></svg>Code</a></p>
     <a class="paper" href="https://arxiv.org/abs/2006.11239"><span class="sheet" aria-hidden="true"></span><span class="paper-text"><small>The paper I worked from</small><b>Denoising Diffusion Probabilistic Models</b><span>Ho, Jain and Abbeel, 2020</span></span><span class="go">Read it</span></a>
   </div>
@@ -130,14 +134,14 @@
 <article class="project wrap" id="chargpt">
   <div class="text">
     <h2>A GPT that learns to spell</h2>
-    <p>CharGPT reads one letter at a time, so it starts out not knowing what a word is. Here it is learning from the Harry Potter books: first noise, then words, then something close to sentences.</p>
-    <p>You can train your own in the browser. Give it any text file and press start.</p>
-    <p class="links"><a class="btn" href="https://raj-neelam.github.io/CharGPT/"><svg><use href="#i-play"/></svg>Train one</a><a class="btn" href="https://github.com/raj-neelam/CharGPT"><svg><use href="#i-github"/></svg>Code</a></p>
+    <p>CharGPT reads one letter at a time, so it starts out not knowing what a word is. Here it is learning from 36 Sherlock Holmes stories: first noise, then words, then something close to sentences.</p>
+    <p>On its page you can watch it write, look inside one guess, or train your own on any text file.</p>
+    <p class="links"><a class="btn" href="https://raj-neelam.github.io/CharGPT/"><svg><use href="#i-play"/></svg>Watch it write</a><a class="btn" href="https://github.com/raj-neelam/CharGPT"><svg><use href="#i-github"/></svg>Code</a></p>
   </div>
   <figure class="figure">
     <figcaption>What it writes as it trains</figcaption>
-    <blockquote class="sample" id="sample">“Right doesn’t meet him,” he said gruegally. There was a loud night best was a surrounding troll.</blockquote>
-    <label class="slider"><span id="epochlabel">Epoch 10</span><input id="epoch" type="range" min="0" max="4" value="4" aria-label="Training epoch"><span id="losslabel">Test loss 1.14</span></label>
+    <blockquote class="sample" id="sample">said he, "but not me over the extraordinary of the Grace." "This is a boot-house. I am to have a trouble to the floor of the gentleman." "Yes, then, is it not a cast</blockquote>
+    <label class="slider"><span id="epochlabel">Step 6,064</span><input id="epoch" type="range" min="0" max="4" value="4" aria-label="Training step"><span id="losslabel">Test loss 1.21</span></label>
   </figure>
 </article>
 
@@ -164,12 +168,15 @@
 <section class="wrap smaller" id="smaller">
   <h2>Smaller things</h2>
   <ul class="more">
+    <li><a href="https://raj-neelam.github.io/Ludo-Ai/">A Ludo AI to play against</a><p>It taught itself with about 1.17 million games against itself. See if you can beat it.</p></li>
+    <li><a href="https://raj-neelam.github.io/movie-recommendation-system/">Movie Bucket</a><p>Pick a few films you love and get more, from a model that learned from 32 million ratings.</p></li>
     <li><a href="https://github.com/raj-neelam/Vision-Transformer-Classification">Vision transformers and CNNs</a><p>Both kinds of image classifier, built and compared on CIFAR-10 and CIFAR-100.</p></li>
     <li><a href="https://raj-neelam.github.io/Flappy-Bird-NEAT-AI-Trainer/">Flappy Bird that evolves</a><p>Thirty birds start out clueless, and the best of each generation have offspring.</p></li>
     <li><a href="https://raj-neelam.github.io/Neural-network-Visualizer/">Neural network playground</a><p>Paint coloured points and watch a network’s decision boundary bend around them.</p></li>
     <li><a href="https://raj-neelam.github.io/Visualize-Linear-Regression/">ML visualizer</a><p>Regression, classification and PCA on data you draw yourself.</p></li>
     <li><a href="https://raj-neelam.github.io/Digit-Recognition/">Digit recognition</a><p>Draw a digit and a CNN trained on MNIST reads it.</p></li>
     <li><a href="https://github.com/raj-neelam/Caption-generation-with-transformers">Image captioning</a><p>An RNN, a ViT and a full transformer, set up on the COCO 2017 captions.</p></li>
+    <li><a href="https://github.com/raj-neelam/MakeMore-Lang-Models">Name generators</a><p>From counting letter pairs to small neural networks that invent new names.</p></li>
   </ul>
   <p><a class="btn solid" href="projects.html">See all my projects</a></p>
 </section>
@@ -220,6 +227,20 @@
   </ol>
 </section>
 
+<section id="learning" class="wrap learning" aria-labelledby="learning-title">
+  <div class="learning-head">
+    <h2 id="learning-title">Learning by building</h2>
+    <div><p>What I teach, as four interactive guides. They start from zero, and you try every idea on the page as you read.</p>
+    <p class="links"><a class="btn solid" data-learn="" href="https://raj-neelam.github.io/Learning_by_Building/">Open the learning site</a></p></div>
+  </div>
+  <ul class="guides">
+    <li><a class="guide" data-learn="AI_evolution/index.html" href="https://raj-neelam.github.io/Learning_by_Building/AI_evolution/index.html"><canvas data-art="evolution" aria-hidden="true"></canvas><span class="tag">21 chapters</span><b>The evolution of AI</b><span>From a single multiplication to today’s open models, one problem and one idea at a time.</span></a></li>
+    <li><a class="guide" data-learn="LLM_creator/index.html" href="https://raj-neelam.github.io/Learning_by_Building/LLM_creator/index.html"><canvas data-art="llm" aria-hidden="true"></canvas><span class="tag">Design and train</span><b>Build your own LLM</b><span>Choose each part of a language model, see what it changes, and take home the training script.</span></a></li>
+    <li><a class="guide" data-learn="Image_models/index.html" href="https://raj-neelam.github.io/Learning_by_Building/Image_models/index.html"><canvas data-art="images" aria-hidden="true"></canvas><span class="tag">16 chapters</span><b>How machines draw</b><span>From the first autoencoder to today’s image generators, with small real models running on the page.</span></a></li>
+    <li><a class="guide" data-learn="Diffusion_creator/index.html" href="https://raj-neelam.github.io/Learning_by_Building/Diffusion_creator/index.html"><canvas data-art="diffusion" aria-hidden="true"></canvas><span class="tag">Design and train</span><b>Build your own diffusion model</b><span>Pick every part of an image generator, from the noise to the sampler, then train it on your computer.</span></a></li>
+  </ul>
+</section>
+
 <section class="wrap belts" aria-labelledby="tools-title">
   <h2 id="tools-title">Tools I use</h2>
     <div class="belt" role="group" aria-label="AI assistants, agents and LLMs"><ul><li style="--cl:#D97757;--cd:#D97757"><svg><use href="#i-claude"/></svg>Claude</li><li>GPT</li><li style="--cl:#D97757;--cd:#D97757"><svg><use href="#i-claudecode"/></svg>Claude Code</li><li style="--cl:var(--ink);--cd:#7FC8FF"><svg><use href="#i-langchain"/></svg>LangChain</li><li style="--cl:var(--ink);--cd:#7FC8FF"><svg><use href="#i-langgraph"/></svg>LangGraph</li><li style="--cl:#000000;--cd:var(--ink)"><svg><use href="#i-modelcontextprotocol"/></svg>MCP</li><li style="--cl:#FF91AC;--cd:#FF91AC"><svg><use href="#i-n8n"/></svg>n8n</li><li style="--cl:#000000;--cd:var(--ink)"><svg><use href="#i-ollama"/></svg>Ollama</li><li style="--cl:#0467DF;--cd:#0467DF"><svg><use href="#i-meta"/></svg>Llama</li><li>AI agents</li><li>RAG</li><li>OpenAI API</li></ul></div>
@@ -232,18 +253,18 @@
     <h2>Let’s talk</h2>
     <p class="big">Working on something similar, or hiring? Wherever you are, I’m one message away.</p>
     <p class="mail"><a href="mailto:rajneelamgaurav@gmail.com">rajneelamgaurav@gmail.com</a></p>
-    <p class="links"><a class="btn" href="https://github.com/raj-neelam"><svg><use href="#i-github"/></svg>GitHub</a><a class="btn" href="https://www.linkedin.com/in/raj-neelam-80666920b/"><svg><use href="#i-linkedin"/></svg>LinkedIn</a><a class="btn" href="https://twitter.com/RajNGaurav"><svg><use href="#i-x"/></svg>X</a><a class="btn" href="https://www.instagram.com/rajneelamgaurav/"><svg><use href="#i-instagram"/></svg>Instagram</a></p>
+    <ul class="social"><li><a class="gh" href="https://github.com/raj-neelam" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span aria-hidden="true">GitHub</span></a></li><li><a class="li" href="https://www.linkedin.com/in/raj-neelam-gaurav/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span aria-hidden="true">LinkedIn</span></a></li><li><a class="tw" href="https://twitter.com/RajNGaurav" aria-label="X"><svg aria-hidden="true"><use href="#i-x"/></svg><span aria-hidden="true">X</span></a></li><li><a class="ig" href="https://www.instagram.com/rajneelamgaurav/" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span aria-hidden="true">Instagram</span></a></li></ul>
   </div>
   <figure class="globe"><canvas id="globe" role="img" aria-label="A dotted globe with a pin on Chandigarh, India, sending signals to cities around the world. Drag to turn it."></canvas><figcaption id="pin"><b>Chandigarh, India</b><span id="clock"></span></figcaption></figure>
 </section>
 
 </main>
-<script src="assets/js/latent-weights.js" defer></script>
-<script src="assets/js/vendor/gsap.min.js" defer></script>
-<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/js/base.js" defer></script>
-<script src="assets/js/gpt2-stories.js" defer></script>
-<script src="assets/js/land.js" defer></script>
-<script src="assets/js/home.js" defer></script>
+<script src="assets/js/latent-weights.js?v=c273b54f" defer></script>
+<script src="assets/js/vendor/gsap.min.js?v=ff86cb55" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js?v=2e3b8c36" defer></script>
+<script src="assets/js/base.js?v=d6a7943e" defer></script>
+<script src="assets/js/gpt2-stories.js?v=8a2a7c5e" defer></script>
+<script src="assets/js/land.js?v=98ff5b4a" defer></script>
+<script src="assets/js/home.js?v=737ebaa7" defer></script>
 </body>
 </html>
